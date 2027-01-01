@@ -1,0 +1,32 @@
+# 变更记录
+
+本项目采用日期式版本记录。更细的开发过程保留在作者本地的私有记录中，不公开。
+
+## [未发布]
+
+（后续版本写在这里。）
+
+## [0.1.0] - 2027-01-01
+
+### 首个分享版
+
+- 新建面向同型号用户的公共分享仓库（RedmiBook Pro 14 2024 / Core Ultra 5 125H / 7D55，macOS 26 Tahoe）；目录结构参考 TingFeng121 的同型号 macOS 15 EFI 仓库。
+- `EFI/EFI/`：完整 OpenCore 1.0.9 EFI。
+  - 使用脱敏后的 `config.plist`：SMBIOS 4 字段为示例值；其余 boot-args、ACPI、kext 顺序与作者正在使用的配置一致。
+  - 移除 `CASyncFix`（未使用、许可不明）与 `AMFIPass`（未使用）及其 boot-args；不启用 `amfi=0x80`，使用原生 AMFI + NMTrust。
+  - 25 个顶层 kext、29 条 `Kernel.Add`；`ocvalidate 1.0.9` 通过。
+  - 由作者机上完整、可启动的 OpenCore 1.0.9 EFI 结构 + OpenCore 1.0.9 的 `BOOTx64.efi` 组装；仅做脱敏与上述移除。
+- `Releases`：新增系统侧安装包 `XeGfx-PostInstall-v0.1.0.zip`（**不进入 Git**）。
+  - 含 `XeGfxIntelFB 0.9.71` / `XeGfxAccel 0.9.36` / `XeGfxAGDC 0.1.6` / `NMTrustList 1.0.0`、GPUBundles、XeVEnc 视频插件、开机 daemon、安装脚本与许可。
+  - 为公开发布替换了 `libvulkan.dylib` 的构建机路径并重签；新 CDHash 写入 `NMTrustList` 与 `cdhashes.txt`；独立加载测试通过。
+  - 安装脚本先校验 CDHash、备份现有系统状态、重建 AuxKC 并保留原有非 Apple kext；失败时恢复原扩展。
+- 文档：`README.md`（中文）、`README_EN.md`（English）、`docs/QUICKSTART.md`、`docs/KNOWN-ISSUES.md`、`AI-GENERATED.md`、`NOTICE.md` 与公开许可原文。
+- 许可：本项目原创文档/脚本/安装器采用 MIT；第三方组件保留各自许可（详见 `NOTICE.md` 与 `licenses/`）。
+- 隐私：不含真实 SMBIOS、用户名/家目录、MAC 地址或真实设备序列号；配置使用示例 SMBIOS。
+- 已知问题（沿用作者机的观察）：系统睡眠不支持、触控板手势不稳/按压漂移、设置与全屏过渡卡顿、音频回环未最终确认、HDMI/VP9 等未验证、干净安装未完整验收。
+
+### 相关但不在本仓库的内容
+
+- 作者本地更详细的测试记录、备份、完整私有配置与个人使用版本不公开。
+- macOS 15（Sequoia）同型号 EFI：[TingFeng121/redmibook-pro14-2024-hackintosh-efi](https://github.com/TingFeng121/redmibook-pro14-2024-hackintosh-efi)。
+- 本仓库不包含 macOS 安装器、Apple 系统文件、恢复分区或 Apple 固件。
