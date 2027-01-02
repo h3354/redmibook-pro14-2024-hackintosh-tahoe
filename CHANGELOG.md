@@ -25,7 +25,7 @@
 - 文档：`README.md`（中文）、`README_EN.md`（English）、`docs/QUICKSTART.md`、`docs/KNOWN-ISSUES.md`、`AI-GENERATED.md`、`NOTICE.md` 与公开许可原文。
 - 许可：本项目原创文档/脚本/安装器采用 MIT；第三方组件保留各自许可（详见 `NOTICE.md` 与 `licenses/`）。
 - 隐私：不含真实 SMBIOS、用户名/家目录、MAC 地址或真实设备序列号；配置使用示例 SMBIOS。
-- 已知问题（沿用作者机的观察）：系统睡眠不支持、触控板手势不稳/按压漂移、设置与全屏过渡卡顿、音频回环未最终确认、HDMI/VP9 等未验证、干净安装未完整验收。
+- 已知问题（沿用作者机的观察）：系统睡眠不支持、触控板手势不稳/按压漂移、设置与全屏过渡卡顿、内建音频输出正常但内建麦克风录音静音（2027-01-02 复测）、HDMI/VP9 等未验证、干净安装未完整验收。
 - **2027-01-02 补充**：Release `v0.1.0` 追加 `EFI-v0.1.0.zip` 附件（63,756,556 字节；SHA-256 `d3ef3ddd7db7acbb18791798ff1d9ba02c5ed5b497734958f34a923c6bc7a2ce`）；解压后为 `EFI/`，内容与仓库 `EFI/EFI` 完全相同。README、README_EN 与 QUICKSTART 已补充该下载方式。
 
 ### 相关但不在本仓库的内容
