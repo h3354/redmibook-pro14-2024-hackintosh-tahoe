@@ -8,6 +8,7 @@
 - 文件：`XeGfx-PostInstall-v0.1.0.zip`
 - 大小：58,992,750 字节（解压约 152MB）
 - SHA-256：`2556f8a2dcbcf0b86108e0571e2c334ac78ffbe85cba2bced4c11e6a1ff79f43`
+- 同一 Release 还提供 EFI 附件 `EFI-v0.1.0.zip`（63,756,556 字节；SHA-256 `d3ef3ddd7db7acbb18791798ff1d9ba02c5ed5b497734958f34a923c6bc7a2ce`），内容与仓库 `EFI/EFI` 完全相同；如果你已使用仓库内的 EFI，无需再下载它。
 
 解压后的详细说明在包内 `README.md`。本仓库不把这个 150MB+ 的包放进 Git 历史，只放在 Release 附件中。
 

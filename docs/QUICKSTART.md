@@ -12,7 +12,7 @@
 ## 1. 准备
 
 1. **备份**：需要保留的数据、现有 EFI、以及你现在的 macOS 15（Sequoia）或其他可用系统。Sequoia 上可以继续使用 [同型号的 macOS 15 EFI](https://github.com/TingFeng121/redmibook-pro14-2024-hackintosh-efi)。
-2. **下载本仓库**：用 GitHub 的 `Code → Download ZIP`，或 `git clone`。EFI 位于 `EFI/EFI/`。
+2. **下载 EFI**：用 GitHub 的 `Code → Download ZIP`，或 `git clone`，EFI 位于 `EFI/EFI/`；也可以直接下载 [Release 中的 EFI-v0.1.0.zip](https://github.com/h3354/redmibook-pro14-2024-hackintosh-tahoe/releases/download/v0.1.0/EFI-v0.1.0.zip)（63,756,556 字节；SHA-256 `d3ef3ddd7db7acbb18791798ff1d9ba02c5ed5b497734958f34a923c6bc7a2ce`），解压后即为 `EFI/`（内含 `BOOT/`、`OC/`），把它复制到 EFI 分区根目录。两种方式内容相同。无论用哪种，都必须先把 `config.plist` 的示例 SMBIOS 换成你自己的。
 3. **下载 PostInstall**：在 [Releases](https://github.com/h3354/redmibook-pro14-2024-hackintosh-tahoe/releases) 下载 `XeGfx-PostInstall-v0.1.0.zip`（完整 GPU 加速需要它）。
 4. **准备 U 盘**：至少 32GB 的 USB 存储（用于安装介质；另需要一个可靠备份）。
 

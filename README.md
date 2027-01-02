@@ -112,7 +112,7 @@
 
 ## 下载
 
-1. **EFI**：在本仓库点击 `Code → Download ZIP`，或 clone 本仓库；使用 `EFI/EFI` 目录。
+1. **EFI**：在本仓库点击 `Code → Download ZIP`，或 clone 本仓库；使用 `EFI/EFI` 目录。也可以直接下载 Release 附件 [EFI-v0.1.0.zip](https://github.com/h3354/redmibook-pro14-2024-hackintosh-tahoe/releases/download/v0.1.0/EFI-v0.1.0.zip)（63,756,556 字节；SHA-256 `d3ef3ddd7db7acbb18791798ff1d9ba02c5ed5b497734958f34a923c6bc7a2ce`）：解压后得到 `EFI/`（内含 `BOOT/`、`OC/`），把它复制到 EFI 分区根目录即可；内容与仓库 `EFI/EFI` 完全相同。无论用哪种方式，使用前都要把示例 SMBIOS 换成你自己的。
 2. **PostInstall**：打开 [Releases](https://github.com/h3354/redmibook-pro14-2024-hackintosh-tahoe/releases)，下载 `XeGfx-PostInstall-v0.1.0.zip`（58,992,750 字节；SHA-256 `2556f8a2dcbcf0b86108e0571e2c334ac78ffbe85cba2bced4c11e6a1ff79f43`）。
 3. 详细步骤：[docs/QUICKSTART.md](docs/QUICKSTART.md)。
 

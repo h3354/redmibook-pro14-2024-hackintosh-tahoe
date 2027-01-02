@@ -112,7 +112,7 @@ Because of its size, it is **not stored in Git**; it is attached to a GitHub Rel
 
 ## Download
 
-1. **EFI:** use `Code → Download ZIP` or clone this repository; the EFI is under `EFI/EFI`.
+1. **EFI:** use `Code → Download ZIP` or clone this repository; the EFI is under `EFI/EFI`. You can also download the Release asset [EFI-v0.1.0.zip](https://github.com/h3354/redmibook-pro14-2024-hackintosh-tahoe/releases/download/v0.1.0/EFI-v0.1.0.zip) (63,756,556 bytes; SHA-256 `d3ef3ddd7db7acbb18791798ff1d9ba02c5ed5b497734958f34a923c6bc7a2ce`): it extracts to `EFI/` (`BOOT/`, `OC/`), which you copy to the root of the EFI partition. Its contents are identical to `EFI/EFI` in the repository. In either case, replace the example SMBIOS with your own before use.
 2. **PostInstall:** open [Releases](https://github.com/h3354/redmibook-pro14-2024-hackintosh-tahoe/releases) and download `XeGfx-PostInstall-v0.1.0.zip` (58,992,750 bytes; SHA-256 `2556f8a2dcbcf0b86108e0571e2c334ac78ffbe85cba2bced4c11e6a1ff79f43`).
 3. Detailed steps: [docs/QUICKSTART.md](docs/QUICKSTART.md).
 
