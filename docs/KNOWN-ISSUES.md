@@ -51,7 +51,7 @@
 | VP9 硬件解码 | 缺少码流样本，未测试 |
 | AirDrop / 接力 / 通用剪贴板 | 未测试（BTLEAdvFixup 已加载） |
 | 摄像头 / USB4 / Thunderbolt | 只确认基础 USB 枚举/驱动加载，没有功能验收 |
-| iServices（iMessage/FaceTime/iCloud） | 依赖合法 SMBIOS；作者没有测试/不建议用示例值 |
+| iServices（iMessage/FaceTime/iCloud） | 依赖合法 SMBIOS；作者 2027-01-02 用真实 SMBIOS 实测 Apple 账户登录失败（见第 9 节） |
 | 其他 macOS 版本 | 只验证 26.7.5；26.x 的其他版本/更新未验证 |
 
 ## 6. 稳定性与验证范围
@@ -63,7 +63,7 @@
 
 ## 7. 启动相关
 
-- 作者机的固件（AMI）不认 `bless`/Apple 启动变量；在启动菜单手动选择 `UEFI: <U盘>`。
+- 作者机的固件（AMI）不认 `bless`/Apple 启动变量，原先只能在启动菜单手动选择 `UEFI: <U盘>`；2027-01-02 作者已通过 OpenCore 的 OpenShell 运行 `bcfg boot add`，在固件里登记了指向内置盘 `\EFI\OC\OpenCore.efi` 的 `OpenCore` 启动项，现在不插 U 盘也能直接进入 OpenCore（U 盘保留作救援）。其他同型号机器仍需按各自固件情况登记启动项。
 - 修改 EFI 后建议冷启动；热重启偶发 I2C 设备不枚举。
 - 触控板失效先检查 `-vi2c-force-polling`。
 - 从恢复模式回来后，检查 `config.plist` 的 boot-args、ACPI 与 Kexts 列表是否被回退。
@@ -73,7 +73,21 @@
 ## 8. 哪些不是问题
 
 - `WindowServer` 日志里的部分 sandbox deny（例如 WebKit.GPU 映射）在作者机上不影响 GPU 使用；Safari/WebKit.GPU 实际可以工作。
-- 某些 kext 在 config 中存在但不会被 Tahoe 加载（如 AppleALC、非 Tahoe 版 BTLEAdvFixup/ForbiddenItlwm），这是为 Sequoia 兼容保留的，不是加载失败。
+- 2027-01-02 之前的分享版 EFI 为 Sequoia 兼容保留过 `AppleALC`、非 Tahoe 版 `BTLEAdvFixup`/`ForbiddenItlwm`（Tahoe 下不加载，不是加载失败）；现已从仓库 EFI 与作者机 EFI 中移除。
 - `CASyncFix`、`AMFIPass` 不在本分享版中；作者在其上做过的试验不影响公开版配置。
+
+## 9. Apple 账户 / iCloud 登录失败（2027-01-02 实测，未解决）
+
+- 作者在 macOS 26.7.5 上尝试“系统设置 → Apple 账户”和 App Store 登录，均提示“验证失败，发生未知错误”。
+- 已尝试：重新生成一整套 SMBIOS（序列号、MLB、SystemUUID，ROM 取 Wi‑Fi 硬件 MAC）；把 ROM 从随机值改为真实网卡 MAC；重置苹果设备认证缓存 `/var/db/fpsd/adi/adi.pb` 并重启 `adid`/`akd`/`appleaccountd`；关闭代理改为直连。均未解决。
+- 系统日志：`akd` 报 `AKAuthenticationError -7012`、`AppleIDAuthSupport Code=2 "selected protocol key missing"`、底层 `AKAuthenticationServerError -20970`；请求没有携带 DeviceCheck/BAA 认证头，同时报缺少 ChipID/ECID 与 stableId。
+- 结论：可能与苹果 2026/2027 年收紧设备证明（DeviceCheck）或序列号风控有关；本机是黑苹果，没有 T2/安全芯片。作者没有找到安全的本地解决办法，暂不使用 Apple 账户/iCloud/iMessage。你的 SMBIOS 必须自己生成，且不要反复重试以免触发苹果风控。iMessage/FaceTime 未单独测试，应该同样受影响。
+
+## 10. 关机时画面停在桌面/白底（已定位，未改）
+
+- 现象：选择关机/重启后，屏幕有时停在桌面、有时图标消失、有时白底，持续几秒到十几秒才断电。
+- 原因：注销时 macOS 偶尔会把网络配置同步到 Preboot 分区，并让 `efilogin-helper` 重建预启动登录画面资源；该进程干完活后还会固定多留约 10 秒才退出，`sessionlogoutd` 要等它退出后才调用 `shutdown`。这与本 EFI 或显卡脚本无关。
+- 证据：等待发生时日志有 `waitForEFILoginHelperIfNecessary`，随后约 11–16 秒才出现 `/sbin/shutdown`；有时该进程未运行，确认后约 1 秒即开始关机。
+- 未做改动：不建议修改受 SIP 保护的系统文件或强杀该进程。屏幕上的桌面/无图标/白底，是注销过程中窗口与壁纸服务退出的最后一帧。
 
 如果你发现新的问题，请在 [Issues](https://github.com/h3354/redmibook-pro14-2024-hackintosh-tahoe/issues) 提供：机型/内存/BIOS、macOS 版本、OpenCore 版本、`/Library/XeGfx/logs/boot-*.log` 的最后 30 行、相关系统日志和复现步骤。不要附上真实 SMBIOS 或截图中的个人数据。

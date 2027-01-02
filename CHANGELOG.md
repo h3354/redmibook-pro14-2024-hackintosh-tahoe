@@ -8,6 +8,12 @@
   - 音频：根据实机复测，扬声器输出正常；内建麦克风录音静音（`IntelSSTDMIC 1.0.11` 未接管 Tahoe 的输入引擎）。README、README_EN 与 `docs/KNOWN-ISSUES.md` 已更新。
   - 触控板：记录一次尝试用上游最新 `VoodooI2C`/`VoodooI2CHID` 构建替换失败、并从备份恢复当前可用版本的经过；仓库 EFI 仍保留 `VoodooI2C 2.9.1` / `VoodooI2CHID 1.0.5`。
 
+- **2027-01-02 EFI 清理与已知问题更新**：
+  - 仓库 `EFI/EFI/OC` 移除只供 Sequoia 或已停用的 `AppleALC.kext` 与非 Tahoe 版 `BTLEAdvFixup.kext`、`ForbiddenItlwm.kext`（此前已移除 `CASyncFix`、`AMFIPass`）；顶层 kext 25 → 22，`Kernel.Add` 29 → 26，`ocvalidate 1.0.9` 通过；示例 SMBIOS 占位值保持不变；`config.plist` 新 sha256：`1dfb630fa1cedfe9cf98653490e38ab8cfe65bc1f6645bf721598d174b5c3dfc`。
+  - 已知问题：真实 SMBIOS 下 Apple 账户/iCloud 登录仍失败（“验证失败，发生未知错误”，日志 `AKAuthenticationServerError -20970`、缺少 DeviceCheck BAA 认证头），未解决；关机画面停留已定位为 macOS `efilogin-helper` 的注销等待，未修改系统文件。详见 `docs/KNOWN-ISSUES.md` 第 9、10 节。
+  - 作者本地进展（不在本仓库）：清理 macOS 15 分区、删除 5 个旧/停用 kext 与 `casync*` 参数、修复并优化 XeGfx 启动脚本（作者机内核启动→正常登录窗 34 秒 → 16.6 秒；优化后的脚本暂未打包进 v0.1.0 的 PostInstall 附件）、将 EFI 迁入内置盘并登记固件 `OpenCore` 启动项。分享版 EFI 与作者机清理后的 EFI 仅差示例 SMBIOS。
+  - 文档：README.md、README_EN.md、docs/KNOWN-ISSUES.md、PostInstall/README.md 同步更新。
+
 ## [0.1.0] - 2027-01-01
 
 ### 首个分享版

@@ -39,7 +39,7 @@
 ## 重要提醒
 
 - 安装包必须在**本仓库 EFI**（原生 AMFI + NMTrust、`csr-active-config=0x0a43`）配套的系统上使用；换别的 EFI/AMFI 设置可能无法加载。
-- 必须使用你自己的 SMBIOS；占位示例值不能用于 iCloud/iMessage。
+- 必须使用你自己的 SMBIOS；占位示例值不能用于 iCloud/iMessage。另外，即使使用自己生成的 SMBIOS，作者机 2027-01-02 实测 Apple 账户登录仍失败（见 [KNOWN-ISSUES](../docs/KNOWN-ISSUES.md) 第 9 节），请勿预期本机的 iCloud/iMessage 一定可用。
 - 这是实验性驱动栈；**本安装包没有在全新系统上完整验证**。请先备份并保留救援盘。
 - 该公开包与作者本机运行版本相比，`libvulkan.dylib` 的编译机路径字符串已替换并重新 ad-hoc 签名，CDHash 同步写入 `NMTrustList` 与 `cdhashes.txt`；加载测试通过，但不能替代干净安装验收。
 - 失败与回退详见包内 README；已知限制见 [../docs/KNOWN-ISSUES.md](../docs/KNOWN-ISSUES.md)。

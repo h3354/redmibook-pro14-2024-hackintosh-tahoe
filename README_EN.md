@@ -66,7 +66,7 @@ Status is based on the author's machine (32GB, macOS 26.7.5). Entries marked **[
 | VP9 hardware decoding | No sample available; untested |
 | AirDrop / Handoff / Universal Clipboard | Untested (BTLEAdvFixup is loaded) |
 | Camera / USB4 / Thunderbolt | Only basic USB enumeration was observed; no full validation |
-| iServices (iMessage / FaceTime / iCloud) | Requires your own valid SMBIOS; the author did not test this and does not recommend the example values |
+| iServices (iMessage / FaceTime / iCloud) | Requires your own valid SMBIOS; on 2027-01-02 the author tested Apple Account sign-in with a real SMBIOS and it failed ("Verification Failed — An unknown error occurred", system log `AKAuthenticationServerError -20970`); unresolved. Do not expect iCloud/iMessage to work; see [KNOWN-ISSUES](docs/KNOWN-ISSUES.md) |
 | Clean install from scratch | **Not fully validated.** This repository comes from the author's running system; keep a backup and a rescue disk |
 | Long-term stability | A 30-minute soak (mtlprobe/vttest 60/60) and an 11-case video matrix passed; no multi-day stress test |
 
@@ -89,12 +89,12 @@ For the full symptom descriptions, what was tried and why, see [docs/KNOWN-ISSUE
 
 ### What the EFI contains
 
-- `EFI/EFI/OC/Kexts/`: 25 top-level kexts, including `XeGfx.kext 0.0.74`, `NMTrust.kext 1.0.2`, `FLMHHybridPM.kext 0.5.0`, `IntelHybridCores.kext 0.5.2`, `Lilu 1.7.2`, `VirtualSMC 1.3.8`, `SimpleHDA 1.0.3`, `IntelSSTDMIC 1.0.11`, VoodooI2C 2.9.1 / VoodooI2CHID 1.0.5, ForbiddenItlwm, IntelBluetoothFirmware, etc. Some entries are for Sequoia only (`MaxKernel=24.99.99`) and are not loaded on Tahoe.
+- `EFI/EFI/OC/Kexts/`: 22 top-level kexts, including `XeGfx.kext 0.0.74`, `NMTrust.kext 1.0.2`, `FLMHHybridPM.kext 0.5.0`, `IntelHybridCores.kext 0.5.2`, `Lilu 1.7.2`, `VirtualSMC 1.3.8`, `SimpleHDA 1.0.3`, `IntelSSTDMIC 1.0.11`, VoodooI2C 2.9.1 / VoodooI2CHID 1.0.5, ForbiddenItlwm-Tahoe, BTLEAdvFixup-Tahoe, IntelBluetoothFirmware, etc. On 2027-01-02 the Sequoia-only/disabled `AppleALC` and the non-Tahoe `BTLEAdvFixup`/`ForbiddenItlwm` were removed (`CASyncFix` and `AMFIPass` had been removed earlier).
 - `EFI/EFI/OC/ACPI/`: 9 ACPI files (Redmi-specific DSDT/SSDT pieces included).
 - `EFI/EFI/OC/Drivers/`: OpenRuntime / HfsPlus / OpenCanopy; `Tools/`: NativeWindows / OpenShell.
 - `EFI/EFI/OC/Resources/`: OpenCanopy theme resources.
-- `config.plist`: **the four SMBIOS fields are placeholders** (`SystemProductName=MacBookPro16,2`). The author removed `CASyncFix` (unused, and its upstream declares no license) and `AMFIPass` (unused); the `amfi=0x80` and `casync*` boot arguments were removed too.
-- Compared with the author's working EFI, the shared EFI differs only in those removals and the placeholder SMBIOS; all other boot-args, kext order, ACPI and resources are unchanged.
+- `config.plist`: **the four SMBIOS fields are placeholders** (`SystemProductName=MacBookPro16,2`). The author removed `CASyncFix` (unused, and its upstream declares no license) and `AMFIPass` (unused), plus on 2027-01-02 the Sequoia-only `AppleALC` and non-Tahoe `BTLEAdvFixup`/`ForbiddenItlwm`; the `amfi=0x80` and `casync*` boot arguments were removed too.
+- Compared with the author's EFI after the 2027-01-02 cleanup, the shared EFI differs only in the placeholder SMBIOS; all other boot-args, kext list and order, ACPI and resources are unchanged.
 
 ### What PostInstall (Releases) contains
 

@@ -66,7 +66,7 @@
 | VP9 硬解 | 没有样本，未测试 |
 | AirDrop / 接力 / 通用剪贴板 | 未测试（BTLEAdvFixup 已加载） |
 | 摄像头 / USB4 / Thunderbolt | 仅确认部分 USB 枚举；功能未验收 |
-| iServices（iMessage / FaceTime / iCloud） | 需要你自己生成合法 SMBIOS；作者未测试/不建议用示例值 |
+| iServices（iMessage / FaceTime / iCloud） | 需要你自己的合法 SMBIOS；作者 2027-01-02 用真实 SMBIOS 实测 **Apple 账户登录失败**（提示“验证失败，发生未知错误”，系统日志 `AKAuthenticationServerError -20970`），原因未解决；不要期待示例值或本 EFI 可直接使用 iCloud/iMessage，详见 [KNOWN-ISSUES](docs/KNOWN-ISSUES.md) |
 | 从零干净安装 | **未完整验收**：本仓库来自作者正在使用的系统；首次安装请备份并用可回退的救援盘 |
 | 长期稳定性 | 仅做过 30 分钟负载（mtlprobe/vttest 60/60）与 11 项视频矩阵；没有多天压力测试 |
 
@@ -89,12 +89,12 @@
 
 ### EFI 里有哪些东西
 
-- `EFI/EFI/OC/Kexts/`：25 个顶层 kext，包含 `XeGfx.kext 0.0.74`、`NMTrust.kext 1.0.2`、`FLMHHybridPM.kext 0.5.0`、`IntelHybridCores.kext 0.5.2`、`Lilu 1.7.2`、`VirtualSMC 1.3.8`、`SimpleHDA 1.0.3`、`IntelSSTDMIC 1.0.11`、VoodooI2C 2.9.1 / VoodooI2CHID 1.0.5、ForbiddenItlwm、IntelBluetoothFirmware 等；部分条目只供 Sequoia（由 `MaxKernel=24.99.99` 限定，Tahoe 下不加载）。
+- `EFI/EFI/OC/Kexts/`：22 个顶层 kext，包含 `XeGfx.kext 0.0.74`、`NMTrust.kext 1.0.2`、`FLMHHybridPM.kext 0.5.0`、`IntelHybridCores.kext 0.5.2`、`Lilu 1.7.2`、`VirtualSMC 1.3.8`、`SimpleHDA 1.0.3`、`IntelSSTDMIC 1.0.11`、VoodooI2C 2.9.1 / VoodooI2CHID 1.0.5、ForbiddenItlwm-Tahoe、BTLEAdvFixup-Tahoe、IntelBluetoothFirmware 等。2027-01-02 已移除只供 Sequoia 或已停用的 `AppleALC`、非 Tahoe 版 `BTLEAdvFixup`/`ForbiddenItlwm`（`CASyncFix`、`AMFIPass` 更早移除）。
 - `EFI/EFI/OC/ACPI/`：9 个 ACPI 文件（含 Redmi 专用 DSDT/SSDT 片段）。
 - `EFI/EFI/OC/Drivers/`：OpenRuntime / HfsPlus / OpenCanopy；`Tools/`：NativeWindows / OpenShell。
 - `EFI/EFI/OC/Resources/`：OpenCanopy 主题资源。
-- `config.plist`：**SMBIOS 4 个字段为示例值**（`SystemProductName=MacBookPro16,2`）。作者移除了 `CASyncFix`（未使用，且上游未声明许可）与 `AMFIPass`（未使用）；`amfi=0x80`、`casync*` 参数也已移除。
-- 与作者机上使用的配置相比，分享版 EFI 只删除了上述未使用的条目/参数并使用示例 SMBIOS；其余 boot-args、kext 顺序、ACPI、资源保持一致。
+- `config.plist`：**SMBIOS 4 个字段为示例值**（`SystemProductName=MacBookPro16,2`）。作者移除了 `CASyncFix`（未使用，且上游未声明许可）、`AMFIPass`（未使用），以及 2027-01-02 清理的 Sequoia 专用 `AppleALC` / 非 Tahoe 版 `BTLEAdvFixup` / `ForbiddenItlwm`；`amfi=0x80`、`casync*` 参数也已移除。
+- 与作者机 2027-01-02 清理后使用的配置相比，分享版 EFI 只使用示例 SMBIOS；其余 boot-args、kext 列表与顺序、ACPI、资源保持一致。
 
 ### PostInstall（Releases）里有什么
 
