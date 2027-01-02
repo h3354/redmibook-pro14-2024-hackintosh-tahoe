@@ -1,6 +1,6 @@
 # 已知问题与未验证项
 
-> 最后更新：2027-01-01（UTC+8）。状态基于作者机（RedmiBook Pro 14 2024 / 32GB / macOS 26.7.5 / 25G450）。其他同型号机器的个体差异、BIOS 版本或后续 macOS 更新可能不同。
+> 最后更新：2027-01-02（UTC+8）。状态基于作者机（RedmiBook Pro 14 2024 / 32GB / macOS 26.7.5 / 25G450）。其他同型号机器的个体差异、BIOS 版本或后续 macOS 更新可能不同。
 
 ## 1. 系统睡眠：不支持
 
@@ -20,11 +20,9 @@
 - 日志里能看到多指滚动被识别（`Starting momentum scroll`），但触点状态不稳定：
   - `Contact N was duplicated, removing extra contact`
   - `Contact N was in range but is now missing, setting stage to NotTracking`
-- 当前版本已是上游最新发布版；相关修复在上游未合并的 PR/issue 中：
-  - [VoodooI2CHID PR #87](https://github.com/VoodooI2C/VoodooI2CHID/pull/87)
-  - [VoodooI2C issue #590](https://github.com/VoodooI2C/VoodooI2C/issues/590)
-  - [VoodooI2C PR #600](https://github.com/VoodooI2C/VoodooI2C/pull/600)
-- 可能的方向（未完成）：从源码构建并合入上游修复，或改用原生 GPIO 中断（移除强制轮询，需要对应 GPIO 补丁）。
+- 当前仓库使用的是可用组合：`VoodooI2C 2.9.1` + `VoodooI2CHID 1.0.5` + `VoodooInput 1.1.6`。上游在 2026-12 合并了多项 Goodix 触点跟踪/报告读取相关修复（例如 [VoodooI2CHID PR #84](https://github.com/VoodooI2C/VoodooI2CHID/pull/84)），但 [VoodooI2CHID PR #87](https://github.com/VoodooI2C/VoodooI2CHID/pull/87) 与 [VoodooI2C PR #600](https://github.com/VoodooI2C/VoodooI2C/pull/600) 被维护者以过于复杂为由关闭、未合并；[VoodooI2C issue #590](https://github.com/VoodooI2C/VoodooI2C/issues/590) 已关闭。
+- **维护记录（2027-01-02）**：曾尝试用上游最新 `main`（`VoodooI2C dc1d2df` + `VoodooI2CHID 4b55c7b`，Xcode 26.6 / SDK 26.5 构建）替换当前的 Voodoo 驱动。重启后只有 `VoodooI2CServices` 加载，`VoodooI2C` / `VoodooI2CHID` / `VoodooInput` / `VoodooGPIO` 均未加载，触控板无反应；随后从备份恢复当前版本并确认触控板恢复。原因尚未完全确认（有迹象显示新构建与本机内核的 kext 加载不兼容，例如 `VoodooI2CHID` 导入的 IOHID 保留符号与当前内核导出的不一致）。**在找到经过验证的兼容构建之前，请勿直接替换这些 kext。**
+- 可能的方向（未完成）：用更旧的工具链/兼容的 SDK 验证上游修复，或改用原生 GPIO 中断（移除强制轮询，需要对应 GPIO 补丁）。
 
 ## 3. 系统设置二级面板与视频全屏过渡：体感卡顿
 
@@ -38,11 +36,12 @@
 - 目前的判断：不是大小核调度、也不是合成像素成本；更像是 macOS Tahoe 的 WindowServer/WebKit 过渡与系统协调层在这套非原生 GPU 栈上的体验上限。若未来有新的系统版本或驱动方案，可再评估。
 - 不想折腾的话，可以试系统设置中的“减弱动态效果”，可能减轻观感（未验证）。
 
-## 4. 音频：输出/输入可用，但回环未最终确认
+## 4. 音频：扬声器输出正常；内建麦克风录音当前不可用
 
-- `SimpleHDA 1.0.3` 提供 ALC256 输出；`IntelSSTDMIC 1.0.11` 提供内置数字麦克风；系统报告内建输出/输入均为 2ch。
-- `afplay` 播放通过；**录音→外放的完整人工回环没有最终确认记录**。
-- 参考的 macOS 15 EFI 在 AppleALC 路线下有过“使用语音输入后扬声器无声、重启恢复”的记录；本 Tahoe 栈（SimpleHDA + IntelSSTDMIC）是否同样存在该问题**未复测**。
+- **输出正常**：`SimpleHDA 1.0.3` 驱动 ALC256，内置扬声器可播放（2027-01-02 复测，中文提示音和 1 kHz 测试音都能听到）。
+- **输入不可用**：系统报告内建麦克风 2ch 输入，但 `IntelSSTDMIC 1.0.11` 在 Tahoe 26.7.5 上没有接管 SimpleHDA 的输入引擎（`SetupDone=No`、`ImicStreams=0`、`HookReadInputCalls=0`）。使用独立测试 App 录音以及“播放测试音同时录音”的声学回环，除开头一个启动瞬态外，录到的均为 0（静音）。
+- 目前不要依赖内建麦克风做语音输入或录音；可用外置 USB 麦克风，或改用 Sequoia。该问题已反馈给同型号驱动作者（[issue #6](https://github.com/TingFeng121/redmibook-pro14-2024-hackintosh-efi/issues/6)），等待兼容驱动修复。
+- 这与 Sequoia 上“使用语音输入后扬声器无声”的旧问题不同：Tahoe 本轮测试中扬声器输出一直正常。
 
 ## 5. 未验证的硬件/功能
 

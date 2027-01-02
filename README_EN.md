@@ -47,10 +47,10 @@ Status is based on the author's machine (32GB, macOS 26.7.5). Entries marked **[
 
 | Device / feature | Notes |
 |---|---|
-| Internal audio | Output and input are both internal 2ch (`SimpleHDA 1.0.3` + `IntelSSTDMIC 1.0.11`); `afplay` passed. **The full record→playback loop has not been finally confirmed** |
+| Internal audio | **Output works** (internal speaker; `SimpleHDA 1.0.3`). **The built-in microphone does not record at present**: macOS lists a 2ch input device, but `IntelSSTDMIC 1.0.11` does not take over the Tahoe input engine and recordings are silent (tested 2027-01-02). For voice input, use an external USB microphone or Sequoia; see [KNOWN-ISSUES](docs/KNOWN-ISSUES.md) |
 | Touchpad | Basic pointer/click works. Two-finger scrolling is unreliable, three-finger swipe usually fails, and a physical left click sometimes drifts the cursor. Root cause identified as unstable Goodix GXTP7300 contact tracking (upstream fixes not merged). Keep `-vi2c-force-polling` |
 | Settings secondary panes, Bilibili full-screen transitions | Visible frame drops, brief blur, and a stutter/misalignment when exiting full screen; Settings secondary panes are delayed. The author tested scheduler modes, lower resolution, 60Hz, CASyncFix and more; no real improvement was found |
-| "Speaker silent after dictation/recording" | The earlier Sequoia EFI on AppleALC had this issue; whether the Tahoe SimpleHDA + IntelSSTDMIC stack has it **has not been retested** |
+| "Speaker silent after dictation/recording" | The earlier Sequoia EFI on AppleALC had this issue. Output is currently fine on Tahoe, but the built-in microphone cannot record, so this cannot be retested as before. See [KNOWN-ISSUES](docs/KNOWN-ISSUES.md) |
 
 ### ❌ Not supported
 

@@ -4,7 +4,9 @@
 
 ## [未发布]
 
-（后续版本写在这里。）
+- **2027-01-02 文档更正**：
+  - 音频：根据实机复测，扬声器输出正常；内建麦克风录音静音（`IntelSSTDMIC 1.0.11` 未接管 Tahoe 的输入引擎）。README、README_EN 与 `docs/KNOWN-ISSUES.md` 已更新。
+  - 触控板：记录一次尝试用上游最新 `VoodooI2C`/`VoodooI2CHID` 构建替换失败、并从备份恢复当前可用版本的经过；仓库 EFI 仍保留 `VoodooI2C 2.9.1` / `VoodooI2CHID 1.0.5`。
 
 ## [0.1.0] - 2027-01-01
 
